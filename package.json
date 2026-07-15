@@ -37,7 +37,7 @@
     "electron-store": "^8.1.0",
     "axios": "^1.6.2",
     "three": "^0.160.0",
-    "@react-three/fiber": "^8.15.11",
+    "@react-three/fiber": "^9.6.1",
     "@react-three/drei": "^9.92.7",
     "framer-motion": "^10.16.16"
   },

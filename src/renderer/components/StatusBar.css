@@ -1,0 +1,124 @@
+.status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(10, 0, 24, 0.9) 100%
+  );
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border-top: 1px solid rgba(255, 0, 255, 0.4);
+  z-index: 1000;
+  box-shadow: 
+    0 -4px 20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 0, 255, 0.1);
+}
+
+.status-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 12px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 0, 255, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.4);
+}
+
+.status-dot.active {
+  background: #ff00ff;
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.9),
+    0 0 40px rgba(255, 0, 255, 0.5);
+  animation: status-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-dot-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(255, 0, 255, 0.9),
+      0 0 40px rgba(255, 0, 255, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(255, 0, 255, 1),
+      0 0 60px rgba(255, 0, 255, 0.7);
+    transform: scale(1.2);
+  }
+}
+
+.status-text {
+  color: rgba(255, 0, 255, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+}
+
+.status-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-label {
+  color: rgba(255, 0, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.progress-value {
+  color: #ff00ff;
+  font-weight: 700;
+  font-family: 'Share Tech Mono', monospace;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+  min-width: 50px;
+  text-align: right;
+}
+
+.status-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 0, 255, 0.8);
+  font-weight: 600;
+}
+
+.status-brand span:first-child {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff00ff, #8a2be2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-separator {
+  color: rgba(255, 0, 255, 0.5);
+  font-weight: 700;
+}
+
+.status-brand span:last-child {
+  font-family: 'Share Tech Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
